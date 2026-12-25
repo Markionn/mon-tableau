@@ -14,4 +14,8 @@ Ce dépôt est public, mais il ne contient aucune donnée lisible : tout est dan
 
 `node outils/chiffrer.mjs paquet.json` écrit `donnees.bin`. Le paquet est un JSON : `page` (HTML du tableau), `jeux` (un tableau de lignes par jeu de données), `cases` (cases déjà cochées) et `maj` (date). Ne jamais ajouter le paquet au dépôt.
 
+## Changer l'appli
+
+Après une modification de `index.html`, `app.css`, un `.js` ou une icône, lancer `node outils/version.mjs` : il renouvelle le numéro dans `sw.js`, et les appareils prennent la nouvelle version à l'ouverture suivante. Les données, elles, s'affichent depuis l'appareil puis se mettent à jour toutes seules.
+
 Bibliothèques : d3 (ISC), liste de mots BIP-39 (paquet bip39, ISC).

@@ -14,6 +14,8 @@ const armoire = async (mode, f) => { try { const d = await base(); return await 
 
 let cle = null, privee = null, vie = null, derniere = '', garde = false;
 const charger = async (f) => fetch(f, {cache: 'no-store'});
+// dernière copie chiffrée gardée sur l'appareil : elle s'ouvre tout de suite, sans attendre le réseau
+const enReserve = async (f) => { try { const r = await caches.match(new URL(f, location.origin + location.pathname).href); return r && r.ok ? new Uint8Array(await r.arrayBuffer()) : null; } catch (e) { return null; } };
 
 // ---------- créer le code
 let mots = [], libre = false;
@@ -68,8 +70,9 @@ const poser = (paquet) => {
 };
 const dernieres = async () => { const r = await charger('donnees.bin'); if (!r.ok) throw new Error('donnees'); return new Uint8Array(await r.arrayBuffer()); };
 const paquetDe = async (b) => JSON.parse(new TextDecoder().decode(await dechiffrer(privee, cle.publique, b)));
-const entrer = async (anime) => {
-  const b = await dernieres(), paquet = await paquetDe(b); derniere = texte64(await empreinte(b)); memo('connu', '1'); memo('cle', null);
+let avance = null;
+const entrer = async (anime, reserve) => {
+  const b = reserve || (avance && await avance) || await dernieres(), paquet = await paquetDe(b); derniere = texte64(await empreinte(b)); memo('connu', '1'); memo('cle', null);
   const racine = document.documentElement, acc = $('#accueil'), poseTout = async () => { acc.hidden = true; await poser(paquet); };
   if (!anime || calme || !document.startViewTransition) { await poseTout(); }
   else { racine.classList.add('ac-vt'); const t = document.startViewTransition(poseTout); await t.ready.then(() => { const R = Math.hypot(innerWidth, innerHeight); racine.animate({clipPath: ['circle(0px at 50% 72%)', `circle(${R}px at 50% 72%)`]}, {duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)'}); }).catch(() => {}); t.finished.finally(() => racine.classList.remove('ac-vt')); await t.updateCallbackDone; }
@@ -89,6 +92,15 @@ $('#form-ouvrir').onsubmit = async (e) => {
 };
 async function verrouiller() { await armoire('readwrite', (s) => s.delete('cle')); history.replaceState(null, '', location.pathname); location.reload(); }
 
+// vérifie en arrière-plan s'il y a du nouveau, sans bloquer l'écran
+const rafraichir = async () => {
+  try { const b = await dernieres(), h = texte64(await empreinte(b)); if (h === derniere) return; const p = await paquetDe(b), y = scrollY; derniere = h; await poser(p); scrollTo(0, y); bulle('Données mises à jour'); } catch (e) { /* la version affichée reste bonne */ }
+};
+const verifier = async () => {
+  try { const r = await charger('cle.json'); if (r.ok && (await lire((await r.json()).cle)).texte !== cle.texte) return verrouiller(); } catch (e) { /* sans réseau, rien à vérifier */ }
+  return rafraichir();
+};
+
 // nouvelles données au retour dans l'appli, verrouillage après 15 minutes d'absence
 let parti = 0, vu = Date.now();
 document.addEventListener('visibilitychange', async () => {
@@ -96,19 +108,24 @@ document.addEventListener('visibilitychange', async () => {
   if (!privee) { if (!$('[data-vue=envoyer]').hidden) debut(); return; }
   if (!garde && parti && Date.now() - parti > 9e5) return location.reload();
   if (Date.now() - vu < 6e4) return; vu = Date.now();
-  try { const b = await dernieres(), h = texte64(await empreinte(b)); if (h !== derniere) { const p = await paquetDe(b); derniere = h; await poser(p); bulle('Données mises à jour'); } } catch (e) { /* la version affichée reste bonne */ }
+  rafraichir();
 });
 
 const panne = (t, x) => { $('#titre-panne').textContent = t; $('#texte-panne').textContent = x; montrer('panne'); };
 $('#reessayer').onclick = () => location.reload();
 async function debut() {
   if (!globalThis.crypto || !crypto.subtle || !globalThis.indexedDB) return panne('Navigateur trop ancien', 'Mets à jour ton téléphone ou ton navigateur, puis rouvre cette page.');
+  const g = await armoire('readonly', (s) => s.get('cle'));
+  if (g) {
+    const b = await enReserve('donnees.bin');
+    if (b) { try { cle = await lire(g.cle); privee = g.privee; garde = true; await entrer(false, b); verifier(); return; } catch (e) { privee = null; cle = null; } }
+  }
   let r; try { r = await charger('cle.json'); } catch (e) { return panne('Pas de réseau', 'Reconnecte-toi une fois pour charger ton tableau. Après, il marchera aussi sans réseau.'); }
   if (r.status === 404 && !memo('connu')) { const t = memo('cle'); if (t) return voirCle(t); tirer(); return montrer('choisir'); }
   if (!r.ok) return panne('Petit souci', "Le site ne répond pas comme prévu. Réessaie dans quelques minutes.");
   cle = await lire((await r.json()).cle);
-  const g = await armoire('readonly', (s) => s.get('cle'));
   if (g && g.cle === cle.texte) { privee = g.privee; garde = true; try { return await entrer(false); } catch (e) { console.error(e); privee = null; } }
+  avance = dernieres().catch(() => null); // les données arrivent pendant qu'on tape
   montrer('ouvrir', matchMedia('(hover:hover)').matches ? '#phrase2' : null);
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
