@@ -77,3 +77,14 @@ html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){anim
 .ac-inter i{background:#a5bcff33}.ac-inter input:checked+i{background:#5f86ea}
 .ac-bulle{border-radius:999px}
 @media (min-width:761px){.ac-carte{position:relative;border-radius:34px;background:linear-gradient(180deg in oklab,#9db6ff24,#9db6ff00 34%),#a5bcff14;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff66,0 30px 70px #01030b99}}
+/* terre cuite */
+:root{--fond:#1b1917;--texte:#faf6ef;--doux:#cfc4b8;--accent:#f0a88c}
+.ac{background:radial-gradient(72% 52% at 4% 4% in oklab,#7e3c24 0%,#7e3c24c4 22%,#7e3c2470 46%,#7e3c2424 72%,#7e3c2400 100%),radial-gradient(70% 50% at 104% 40% in oklab,#5f2f1e 0%,#5f2f1ec4 24%,#5f2f1e70 48%,#5f2f1e24 74%,#5f2f1e00 100%),radial-gradient(80% 48% at 30% 108% in oklab,#6e3521 0%,#6e3521c4 24%,#6e352170 48%,#6e352124 74%,#6e352100 100%),#1b1917}
+.ac-icone{box-shadow:inset 0 1px 0 #ffffff66,0 12px 30px #0a060580}
+.ac-fort{background:linear-gradient(180deg in oklab,#f8cdba,#f0a88c)!important;color:#2a130a!important;box-shadow:inset 0 1px 0 #fffc,0 10px 26px #0a060573}
+.ac-fort.charge{background:#ffe3d024!important;color:#faf6ef!important}.ac-fort.charge::before{background:linear-gradient(90deg in oklab,#8a4630,#c26745)}
+.ac-maintenir::before{background:#8a4630}
+.ac-doux,.ac-mots li,.ac-champ,.ac-cle{background:#ffe3d01a}
+.ac-inter i{background:#ffe3d033}.ac-inter input:checked+i{background:#c26745}
+.ac-bulle{background:#fbf6ee;color:#1f1b17}
+@media (min-width:761px){.ac-carte{background:linear-gradient(180deg in oklab,#ffd9c41f,#ffd9c400 34%),#ffe9d912;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff66,0 30px 70px #0a060599}}
