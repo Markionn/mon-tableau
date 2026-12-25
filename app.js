@@ -60,8 +60,8 @@ const poser = (paquet) => {
   racine.replaceChildren(...[...doc.body.childNodes].map((n) => document.adoptNode(n)));
   vie = demarrer(racine, paquet);
   const outil = racine.querySelector('#nuit');
-  if (outil) { const v = document.createElement('button'); v.type = 'button'; v.className = 'mz-theme mz-seul'; v.setAttribute('aria-label', 'Verrouiller'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500M6 10.500h12V20H6zM12 14.500v2"/></svg>'; v.onclick = verrouiller; outil.before(v); }
-  const mz = racine.querySelector('.mz'), teinte = () => { const c = mz ? getComputedStyle(mz).getPropertyValue('--color-bg').trim() : '#15121a'; document.documentElement.style.setProperty('--fond', c); document.querySelector('meta[name=theme-color]').content = c; };
+  if (outil) { const v = document.createElement('button'); v.type = 'button'; v.className = 'mz-theme'; v.setAttribute('aria-label', 'Verrouiller'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500M6 10.500h12V20H6zM12 14.500v2"/></svg>'; v.onclick = verrouiller; outil.before(v); }
+  const mz = racine.querySelector('.mz'), teinte = () => { const c = mz ? getComputedStyle(mz).getPropertyValue('--color-bg').trim() : '#0b0f18'; document.documentElement.style.setProperty('--fond', c); document.querySelector('meta[name=theme-color]').content = c; };
   if (mz) new MutationObserver(teinte).observe(mz, {attributes: true, attributeFilter: ['class']});
   if (ancre) history.replaceState(null, '', ancre);
   return new Promise((ok, non) => { const u = URL.createObjectURL(new Blob(['(()=>{' + code + '\n})()'], {type: 'text/javascript'})), s = document.createElement('script'); s.src = u; s.onload = () => { URL.revokeObjectURL(u); s.remove(); teinte(); ok(); }; s.onerror = non; racine.hidden = false; document.body.append(s); });
