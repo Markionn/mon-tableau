@@ -1,0 +1,3 @@
+paquet*.json
+node_modules
+*.txt

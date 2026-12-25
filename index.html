@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src 'self';manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mon tableau</title>
+<meta name="description" content="Un tableau de bord personnel, chiffré.">
+<meta property="og:title" content="Mon tableau"><meta property="og:description" content="Un tableau de bord personnel, chiffré."><meta property="og:type" content="website"><meta property="og:image" content="icones/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15121a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mon tableau"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/icone-192.png" type="image/png"><link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="d3.min.js" defer></script><script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="ac" id="accueil">
+  <div class="ac-carte">
+    <img class="ac-icone" src="icones/icone-192.png" alt="" width="72" height="72">
+
+    <section data-vue="attente"><h1>Mon tableau</h1><p role="status">Ouverture…</p></section>
+
+    <section data-vue="choisir" hidden>
+      <h1>Choisis ton code</h1>
+      <p>Ces six mots ouvriront l'appli. Garde‑les pour toi&nbsp;: même Claude ne doit pas les connaître.</p>
+      <ol class="ac-mots" id="mots" aria-live="polite"></ol>
+      <div class="ac-duo"><button type="button" class="ac-doux" id="autre">D'autres mots</button><button type="button" class="ac-doux" id="copier-mots">Copier</button></div>
+      <p class="ac-note">Note-les ou enregistre-les dans l'app Mots de passe. Si tu les perds, il faudra refaire un code.</p>
+      <button type="button" class="ac-fort" id="notes">C'est noté</button>
+      <button type="button" class="ac-lien" id="mienne">Écrire ma propre phrase</button>
+    </section>
+
+    <section data-vue="confirmer" hidden>
+      <h1 id="titre-confirmer">Retape tes six mots</h1>
+      <p id="aide-confirmer">Pour être sûr que tu les as bien gardés.</p>
+      <form id="form-confirmer" novalidate>
+        <input class="ac-invisible" type="text" name="username" value="mon-tableau" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+        <label for="phrase1">Ta phrase</label>
+        <div class="ac-champ"><input id="phrase1" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="erreur1"><button type="button" class="ac-voir" data-voir="phrase1" aria-pressed="false">Voir</button></div>
+        <p class="ac-erreur" id="erreur1" role="alert"></p>
+        <button class="ac-fort" type="submit"><span>Créer mon code</span></button>
+        <button type="button" class="ac-lien" id="retour">Revenir aux mots</button>
+      </form>
+    </section>
+
+    <section data-vue="envoyer" hidden>
+      <h1>Envoie cette clé à Claude</h1>
+      <p>Colle-la dans votre conversation. Elle sert à chiffrer tes données, et tes mots ne sont pas dedans.</p>
+      <output class="ac-cle" id="cle" tabindex="0"></output>
+      <button type="button" class="ac-fort" id="copier-cle"><span>Copier la clé</span></button>
+      <p class="ac-note" id="etat-envoi" role="status">Quand tes données seront en place, l'appli te demandera ta phrase ici.</p>
+      <button type="button" class="ac-doux ac-maintenir" id="refaire"><span>Maintiens pour refaire un code</span></button>
+    </section>
+
+    <section data-vue="ouvrir" hidden>
+      <h1>Mon tableau</h1>
+      <form id="form-ouvrir" novalidate>
+        <input class="ac-invisible" type="text" name="username" value="mon-tableau" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+        <label for="phrase2">Ta phrase</label>
+        <div class="ac-champ"><input id="phrase2" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="erreur2"><button type="button" class="ac-voir" data-voir="phrase2" aria-pressed="false">Voir</button></div>
+        <p class="ac-erreur" id="erreur2" role="alert"></p>
+        <label class="ac-inter"><span><b>Rester ouvert sur cet appareil</b><small>À éviter sur un écran que d'autres utilisent.</small></span><input type="checkbox" role="switch" id="rester"><i aria-hidden="true"></i></label>
+        <button class="ac-fort" type="submit"><span>Ouvrir</span></button>
+      </form>
+    </section>
+
+    <section data-vue="panne" hidden><h1 id="titre-panne">Pas de réseau</h1><p id="texte-panne">Reconnecte-toi une fois pour charger ton tableau. Après, il marchera aussi sans réseau.</p><button type="button" class="ac-fort" id="reessayer">Réessayer</button></section>
+  </div>
+</main>
+<div id="dash-root" hidden></div>
+<p class="ac-bulle" id="bulle" role="status" hidden></p>
+<noscript>Active JavaScript pour ouvrir ton tableau.</noscript>
+</body>
+</html>
