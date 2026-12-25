@@ -62,3 +62,18 @@ button,input{font:inherit;color:inherit}
 html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media (min-width:761px){.ac-carte{width:min(100%,460px);padding:32px;border-radius:16px;background:#121926;box-shadow:inset 0 0 0 1px #222d40}}
 @media (max-width:350px){.ac-mots li{padding:12px 10px;font-size:17px;gap:7px}}
+/* verre */
+:root{--fond:#070b18;--texte:#f2f6ff;--doux:#b7c3de;--accent:#a3beff}
+.ac{background:radial-gradient(70% 52% at 6% 6% in oklab,#22409e 0%,#22409ec4 22%,#22409e70 46%,#22409e24 72%,#22409e00 100%),radial-gradient(70% 50% at 104% 40% in oklab,#1a3284 0%,#1a3284c4 24%,#1a328470 48%,#1a328424 74%,#1a328400 100%),radial-gradient(80% 48% at 30% 106% in oklab,#1d3890 0%,#1d3890c4 24%,#1d389070 48%,#1d389024 74%,#1d389000 100%),#070b18}
+.ac h1{font-size:32px;font-weight:700;letter-spacing:-.028em}
+.ac-icone{border-radius:17px;box-shadow:inset 0 1px 0 #ffffff66,0 12px 30px #01030b80}
+.ac button{border-radius:999px}
+.ac-fort{background:linear-gradient(180deg in oklab,#c6d6ff,#a3beff)!important;box-shadow:inset 0 1px 0 #fffc,0 10px 26px #01030b73}
+.ac-fort.charge{background:#a5bcff24!important}
+.ac-doux{background:#a5bcff1c;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff4d}
+.ac-lien{border-radius:10px!important}
+.ac-mots li,.ac-champ,.ac-cle{border-radius:16px;background:#a5bcff1c;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff42}
+.ac-champ{border-radius:999px}.ac-champ input{padding-left:22px}
+.ac-inter i{background:#a5bcff33}.ac-inter input:checked+i{background:#5f86ea}
+.ac-bulle{border-radius:999px}
+@media (min-width:761px){.ac-carte{position:relative;border-radius:34px;background:linear-gradient(180deg in oklab,#9db6ff24,#9db6ff00 34%),#a5bcff14;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff66,0 30px 70px #01030b99}}
