@@ -1,6 +1,6 @@
 // L'appli s'ouvre depuis l'appareil, sans attendre le réseau. Les données chiffrées, elles, sont toujours redemandées.
 // VERSION est calculée par outils/version.mjs à partir des fichiers : ne pas l'écrire à la main.
-const VERSION = 'tableau-49a545f52e', DONNEES = 'tableau-donnees', VIVANTS = ['donnees.bin', 'cle.json'];
+const VERSION = 'tableau-d695a5d001', DONNEES = 'tableau-donnees', VIVANTS = ['donnees.bin', 'cle.json'];
 const COQUE = ['./', 'index.html', 'app.css', 'app.js', 'coffre.js', 'moteur.js', 'mots.js', 'd3.min.js', 'manifest.webmanifest', 'icones/icone-180.png', 'icones/icone-192.png'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(COQUE.map((u) => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {

@@ -1,5 +1,5 @@
 // Fait vivre la page une fois ouverte : données, calculs, dessins et cases cochées.
-const LIEUX = {faits: 'entretiens', etapes_faites: 'projets'};
+const LIEUX = {faits: 'entretiens', etapes_faites: 'projets', taches_faites: 'taches'};
 const garde = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('tableau-' + k) || '{}'); localStorage.setItem('tableau-' + k, JSON.stringify(v)); return v; } catch (e) { if (v !== undefined) throw e; return {}; } };
 
 export const demarrer = (racine, {jeux, cases}) => {

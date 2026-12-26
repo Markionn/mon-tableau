@@ -98,3 +98,35 @@ html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){anim
  .ac-sceau{animation:acSceau .5s cubic-bezier(.3,1.5,.5,1) both!important}.ac-sceau path{animation:acSigne .5s .25s cubic-bezier(.5,0,.2,1) both}.ac-sceau::before{animation:acOnde .9s .3s ease-out both}
  @keyframes acSceau{from{opacity:0;transform:scale(.6)}}@keyframes acSigne{from{stroke-dashoffset:1}}@keyframes acOnde{from{opacity:.7}to{opacity:0;transform:scale(1.8)}}
 }
+/* ===== argile : bandeau terre cuite, carte ivoire posée dessus ===== */
+:root{--fond:#f3e8dc;--tete:#ca6c4c;--texte:#2a1b14;--doux:#6a5347;--accent:#a8472a;--carte:#fffaf3;--creme:#f4e4d6;--encre:#fff;--teinte:#f4d2c2;color-scheme:light;
+ --bande:linear-gradient(170deg in oklab,#cb6d4d,#bd5c3b 34%,#ad4c2c 70%,#a14327);
+ --arg:inset 0 2px 3px #fff,inset 0 -8px 13px -6px #a8472a29,0 20px 30px -18px #6b2f1866,0 4px 9px -4px #6b2f1826;
+ --argp:inset 0 1.5px 2px #fff,inset 0 -4px 6px -3px #a8472a2b,0 6px 10px -6px #6b2f1859;
+ --argt:inset 0 2px 3px #ffd3c0a6,inset 0 -7px 12px -5px #55190870,0 16px 24px -14px #7a2c1399;
+ --creux:inset 0 2px 5px #6b2f1833,inset 0 -1px 1px #fff}
+:root.sombre{--fond:#1f1713;--tete:#8d4328;--texte:#fbf2ea;--doux:#d3bfb1;--accent:#f0a283;--carte:#2f241e;--creme:#40312a;--encre:#2f1207;--teinte:#6b3a28;color-scheme:dark;
+ --bande:linear-gradient(170deg in oklab,#8e4429,#803a21 34%,#702f19 70%,#662914);
+ --arg:inset 0 1.5px 2px #ffe0cc2b,inset 0 -8px 13px -6px #00000080,0 20px 30px -18px #000000cc,0 4px 9px -4px #00000080;
+ --argp:inset 0 1px 1.5px #ffe0cc2b,inset 0 -4px 6px -3px #00000070,0 6px 10px -6px #000000b3;
+ --argt:inset 0 2px 3px #ffd3c05c,inset 0 -7px 12px -5px #2b0a0080,0 16px 24px -14px #000000b3;
+ --creux:inset 0 2px 5px #00000080,inset 0 -1px 1px #ffe0cc1a}
+html{background:linear-gradient(var(--tete) 50%,var(--fond) 50%) fixed var(--tete)}
+.ac{position:relative;isolation:isolate;background:var(--fond)}
+.ac::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:44svh;border-radius:0 0 44px 44px;background:var(--bande);box-shadow:inset 0 -10px 16px -8px #5519084d,0 18px 28px -18px #6b2f1880}
+.ac-carte{position:relative;width:min(100%,440px);padding:26px 20px;border-radius:32px;background:var(--carte);box-shadow:var(--arg)}
+.ac-icone{border-radius:20px;box-shadow:0 12px 20px -10px #7a2c1399}
+.ac h1{color:var(--texte)}
+.ac-fort{background:var(--accent)!important;color:var(--encre)!important;box-shadow:var(--argt)}.ac-fort:active{box-shadow:var(--creux)}
+.ac-fort.charge{background:var(--creme)!important;color:var(--texte)!important;box-shadow:var(--creux)}.ac-fort.charge::before{background:linear-gradient(90deg in oklab,#dc8a6a,#c26745)}
+.ac-doux,.ac-mots li{background:var(--creme);box-shadow:var(--argp);color:var(--texte)}
+.ac-champ,.ac-cle{background:var(--creme);box-shadow:var(--creux);color:var(--texte)}.ac-champ:focus-within{box-shadow:var(--creux),0 0 0 2px var(--accent)}
+.ac-voir,.ac-lien{color:var(--accent)!important}
+.ac-inter i{background:var(--creme);box-shadow:var(--creux)}.ac-inter input:checked+i{background:var(--accent)}
+.ac-inter i::after,.ac-inter i::before{box-shadow:var(--argp)}
+.ac-maintenir::before{background:var(--teinte)}
+.ac-erreur{color:#9c2f14!important}.sombre .ac-erreur{color:#ffb59c!important}
+.ac-pas i{background:var(--creme);box-shadow:var(--creux);height:9px}.ac-pas i.fait{background:var(--accent);box-shadow:none}
+.ac-sceau{background:var(--accent);color:var(--encre);box-shadow:var(--argt)}.ac-sceau::before{border-color:var(--accent)}
+.ac-bulle{background:#2a1b14;color:#fff8f2}.sombre .ac-bulle{background:#fff3ea;color:#2a1b14}
+@media (min-width:761px){.ac-carte{width:min(100%,480px);padding:34px;border-radius:36px;background:var(--carte);box-shadow:var(--arg)}}

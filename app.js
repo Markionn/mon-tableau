@@ -3,6 +3,7 @@ import {demarrer} from './moteur.js';
 import MOTS from './mots.js';
 
 const $ = (s) => document.querySelector(s), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+try { document.documentElement.classList.toggle('sombre', localStorage.getItem('mz-nuit2') === '1'); } catch (e) { /* clair par défaut */ }
 const memo = (k, v) => { try { if (v === undefined) return localStorage.getItem('tableau:' + k); if (v === null) localStorage.removeItem('tableau:' + k); else localStorage.setItem('tableau:' + k, v); } catch (e) { return null; } return v; };
 const montrer = (vue, focus) => { document.querySelectorAll('[data-vue]').forEach((s) => { s.hidden = s.dataset.vue !== vue; }); if (focus) $(focus).focus(); };
 const bulle = (t) => { const b = $('#bulle'); b.textContent = t; b.hidden = false; clearTimeout(bulle.t); bulle.t = setTimeout(() => { b.hidden = true; }, 3200); };
@@ -63,7 +64,7 @@ const poser = (paquet) => {
   vie = demarrer(racine, paquet);
   const outil = racine.querySelector('#nuit');
   if (outil) { const v = document.createElement('button'); v.type = 'button'; v.className = 'mz-theme'; v.setAttribute('aria-label', 'Verrouiller'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500M6 10.500h12V20H6zM12 14.500v2"/></svg>'; v.onclick = verrouiller; outil.before(v); }
-  const mz = racine.querySelector('.mz'), teinte = () => { const c = mz ? getComputedStyle(mz).getPropertyValue('--color-bg').trim() : '#1b1917'; document.documentElement.style.setProperty('--fond', c); document.querySelector('meta[name=theme-color]').content = c; };
+  const mz = racine.querySelector('.mz'), teinte = () => { const s = mz ? getComputedStyle(mz) : null, lis = (n, d) => (s && s.getPropertyValue(n).trim()) || d; document.documentElement.style.setProperty('--fond', lis('--color-bg', '#f3e8dc')); document.documentElement.style.setProperty('--tete', lis('--tete', '#ca6c4c')); document.documentElement.classList.toggle('sombre', !!mz && mz.classList.contains('nuit')); document.querySelector('meta[name=theme-color]').content = lis('--tete', '#ca6c4c'); };
   if (mz) new MutationObserver(teinte).observe(mz, {attributes: true, attributeFilter: ['class']});
   if (ancre) history.replaceState(null, '', ancre);
   return new Promise((ok, non) => { const u = URL.createObjectURL(new Blob(['(()=>{' + code + '\n})()'], {type: 'text/javascript'})), s = document.createElement('script'); s.src = u; s.onload = () => { URL.revokeObjectURL(u); s.remove(); teinte(); ok(); }; s.onerror = non; racine.hidden = false; document.body.append(s); });
