@@ -88,3 +88,13 @@ html.ac-vt::view-transition-old(root),html.ac-vt::view-transition-new(root){anim
 .ac-inter i{background:#ffe3d033}.ac-inter input:checked+i{background:#c26745}
 .ac-bulle{background:#fbf6ee;color:#1f1b17}
 @media (min-width:761px){.ac-carte{background:linear-gradient(180deg in oklab,#ffd9c41f,#ffd9c400 34%),#ffe9d912;box-shadow:inset 0 0 0 1px #ffffff17,inset 0 1px 0 #ffffff66,0 30px 70px #0a060599}}
+
+/* création du code : les étapes, puis la fin en victoire */
+.ac-pas{display:flex;gap:6px;margin:0}.ac-pas i{flex:0 0 34px;height:7px;border-radius:999px;background:#ffe3d024}.ac-pas i.fait{background:#f0a88c}
+.ac-sceau{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:999px;background:#f0a88c;color:#2a130a}
+.ac-sceau::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid #f0a88c;opacity:0}
+.ac-sceau svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ac-sceau path{stroke-dasharray:1}
+@media (prefers-reduced-motion:no-preference){
+ .ac-sceau{animation:acSceau .5s cubic-bezier(.3,1.5,.5,1) both!important}.ac-sceau path{animation:acSigne .5s .25s cubic-bezier(.5,0,.2,1) both}.ac-sceau::before{animation:acOnde .9s .3s ease-out both}
+ @keyframes acSceau{from{opacity:0;transform:scale(.6)}}@keyframes acSigne{from{stroke-dashoffset:1}}@keyframes acOnde{from{opacity:.7}to{opacity:0;transform:scale(1.8)}}
+}

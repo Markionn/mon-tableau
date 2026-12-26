@@ -25,6 +25,7 @@
     <section data-vue="attente"><h1>Mon tableau</h1><p role="status">Ouverture…</p></section>
 
     <section data-vue="choisir" hidden>
+      <p class="ac-pas" role="img" aria-label="Étape 1 sur 3"><i class="fait"></i><i></i><i></i></p>
       <h1>Choisis ton code</h1>
       <p>Ces six mots ouvriront l'appli. Garde‑les pour toi&nbsp;: même Claude ne doit pas les connaître.</p>
       <ol class="ac-mots" id="mots" aria-live="polite"></ol>
@@ -35,6 +36,7 @@
     </section>
 
     <section data-vue="confirmer" hidden>
+      <p class="ac-pas" role="img" aria-label="Étape 2 sur 3"><i class="fait"></i><i class="fait"></i><i></i></p>
       <h1 id="titre-confirmer">Retape tes six mots</h1>
       <p id="aide-confirmer">Pour être sûr que tu les as bien gardés.</p>
       <form id="form-confirmer" novalidate>
@@ -48,8 +50,9 @@
     </section>
 
     <section data-vue="envoyer" hidden>
-      <h1>Envoie cette clé à Claude</h1>
-      <p>Colle-la dans votre conversation. Elle sert à chiffrer tes données, et tes mots ne sont pas dedans.</p>
+      <p class="ac-pas" role="img" aria-label="Étape 3 sur 3"><i class="fait"></i><i class="fait"></i><i class="fait"></i></p>
+      <h1>Ton code est créé</h1>
+      <p>Dernière étape : colle cette clé dans ta conversation avec Claude. Elle sert à chiffrer tes données, et tes mots ne sont pas dedans.</p>
       <output class="ac-cle" id="cle" tabindex="0"></output>
       <button type="button" class="ac-fort" id="copier-cle"><span>Copier la clé</span></button>
       <p class="ac-note" id="etat-envoi" role="status">Quand tes données seront en place, l'appli te demandera ta phrase ici.</p>
@@ -67,6 +70,8 @@
         <button class="ac-fort" type="submit"><span>Ouvrir</span></button>
       </form>
     </section>
+
+    <section data-vue="prete" hidden><span class="ac-sceau" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></span><h1>Ton tableau est prêt</h1><p role="status">Tes données sont chiffrées, et tes six mots sont la seule clé.</p></section>
 
     <section data-vue="panne" hidden><h1 id="titre-panne">Pas de réseau</h1><p id="texte-panne">Reconnecte-toi une fois pour charger ton tableau. Après, il marchera aussi sans réseau.</p><button type="button" class="ac-fort" id="reessayer">Réessayer</button></section>
   </div>

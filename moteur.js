@@ -28,7 +28,7 @@ export const demarrer = (racine, {jeux, cases}) => {
   };
   const tous = (n) => racine.querySelectorAll('[data-draw="' + CSS.escape(n) + '"]').forEach(dessiner);
   const change = (id) => { memoire.clear(); for (const n in besoins) if (besoins[n].has(id)) tous(n); suites.forEach((f) => f()); };
-  window.dash = {data, calc: (id, c) => { calculs[id] = c; memoire.delete(id); }, draw: (n, f) => { if (f) dessins[n] = f; tous(n); }, onData: (f) => { suites.push(f); f(); }, setLink: (id) => history.replaceState(null, '', '#' + id)};
+  window.dash = {data, calc: (id, c) => { calculs[id] = c; memoire.delete(id); }, draw: (n, f) => { if (f) dessins[n] = f; tous(n); }, onData: (f) => { suites.push(f); f(); }, setLink: (id) => { if (location.hash === '#' + id) return; if (location.hash) history.pushState(null, '', '#' + id); else { history.replaceState(null, '', '#apercu'); if (id !== 'apercu') history.pushState(null, '', '#' + id); } }};
   window.claude = {use: async (n) => (n !== 'db' ? null : {doc: (chemin) => {
     const [, , lieu, id] = chemin.split('/'), jeu = Object.keys(LIEUX).find((k) => LIEUX[k] === lieu);
     const ecrire = async (v) => { const l = garde(lieu); l[id] = v; garde(lieu, l); change(jeu); };

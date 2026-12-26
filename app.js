@@ -72,7 +72,9 @@ const dernieres = async () => { const r = await charger('donnees.bin'); if (!r.o
 const paquetDe = async (b) => JSON.parse(new TextDecoder().decode(await dechiffrer(privee, cle.publique, b)));
 let avance = null;
 const entrer = async (anime, reserve) => {
-  const b = reserve || (avance && await avance) || await dernieres(), paquet = await paquetDe(b); derniere = texte64(await empreinte(b)); memo('connu', '1'); memo('cle', null);
+  // toute première ouverture sur cet appareil : elle finit en victoire, le temps que les données arrivent
+  const fin = anime && !memo('connu') ? (montrer('prete'), new Promise((ok) => setTimeout(ok, calme ? 900 : 1700))) : null;
+  const b = reserve || (avance && await avance) || await dernieres(), paquet = await paquetDe(b); derniere = texte64(await empreinte(b)); await fin; memo('connu', '1'); memo('cle', null);
   const racine = document.documentElement, acc = $('#accueil'), poseTout = async () => { acc.hidden = true; await poser(paquet); };
   if (!anime || calme || !document.startViewTransition) { await poseTout(); }
   else { racine.classList.add('ac-vt'); const t = document.startViewTransition(poseTout); await t.ready.then(() => { const R = Math.hypot(innerWidth, innerHeight); racine.animate({clipPath: ['circle(0px at 50% 72%)', `circle(${R}px at 50% 72%)`]}, {duration: 700, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)'}); }).catch(() => {}); t.finished.finally(() => racine.classList.remove('ac-vt')); await t.updateCallbackDone; }
@@ -87,7 +89,7 @@ $('#form-ouvrir').onsubmit = async (e) => {
     garde = $('#rester').checked; $('#phrase2').value = '';
     if (garde) await armoire('readwrite', (s) => s.put({privee, cle: cle.texte}, 'cle')); else await armoire('readwrite', (s) => s.delete('cle'));
     await entrer(true);
-  } catch (x) { console.error(x); refuser('#phrase2', '#erreur2', 'La phrase est bonne, mais les données ne se chargent pas. Réessaie dans un moment.'); }
+  } catch (x) { console.error(x); montrer('ouvrir'); refuser('#phrase2', '#erreur2', 'La phrase est bonne, mais les données ne se chargent pas. Réessaie dans un moment.'); }
   b.classList.remove('charge'); b.disabled = false;
 };
 async function verrouiller() { await armoire('readwrite', (s) => s.delete('cle')); history.replaceState(null, '', location.pathname); location.reload(); }
