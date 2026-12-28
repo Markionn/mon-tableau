@@ -153,3 +153,28 @@ html{background:linear-gradient(var(--tete) 50%,var(--fond) 50%) fixed var(--tet
 .ac-voir,.ac-lien{color:var(--lien)!important}.ac-champ:focus-within{box-shadow:var(--creux),0 0 0 2px var(--lien)}
 .ac-erreur{color:#a32a02!important}.sombre .ac-erreur{color:#ffb59c!important}
 .ac-bulle{background:#1c1a20;color:#fff}.sombre .ac-bulle{background:#f4f3f7;color:#1c1a20}
+
+/* ===== bleu royal #191970 et orange #fb5607 ===== */
+:root{--fond:#f3f4fa;--tete:#20207c;--texte:#14143f;--doux:#4d4f79;--accent:#fb5607;--lien:#ad3400;--creme:#dfe1f3;--encre:#12123c;--teinte:#ffb58f;--nuance:#191970;
+ --bande:linear-gradient(175deg in oklab,#20207c,#1c1c75 40%,#191970 70%,#161665);
+ --arg:inset 0 2px 3px #fff,inset 0 -8px 13px -7px #1919701c,0 1px 2px #1919700f,0 5px 9px -5px #1919701f,0 14px 20px -15px #1919702e,0 26px 38px -26px #19197038;
+ --argp:inset 0 1.5px 2px #fff,inset 0 -4px 6px -3px #1919701f,0 1px 2px #19197014,0 5px 9px -6px #1919703d;
+ --argt:inset 0 2px 3px #ffc6a8b3,inset 0 -7px 12px -5px #9c2d0070,0 2px 4px -1px #1919702e,0 14px 22px -14px #19197073;
+ --creux:inset 0 2px 5px #1919702e,inset 0 -1px 1px #fff}
+:root.sombre{--fond:#171829;--tete:#22236a;--texte:#f1f2fb;--doux:#bcbfdf;--accent:#fb5607;--lien:#ff9a66;--carte:#222439;--creme:#3d4063;--encre:#12123c;--teinte:#93431c;--nuance:#1f2062;
+ --bande:linear-gradient(175deg in oklab,#22236a,#1f2062 45%,#1c1d59 75%,#191a4f);
+ --arg:inset 0 1.5px 2px #ffffff21,inset 0 -8px 13px -7px #00000066,0 1px 2px #00000059,0 6px 10px -6px #00000073,0 22px 32px -22px #000000b3;
+ --argp:inset 0 1px 1.5px #ffffff21,inset 0 -4px 6px -3px #0000005c,0 1px 2px #0000004d,0 5px 9px -6px #00000099;
+ --argt:inset 0 2px 3px #ffc6a880,inset 0 -7px 12px -5px #5e190080,0 14px 22px -14px #000000a6;
+ --creux:inset 0 2px 5px #00000073,inset 0 -1px 1px #ffffff14}
+.ac::before{box-shadow:inset 0 -7px 11px -7px #07073a99,0 14px 22px -16px #19197080}
+.ac::after,.sombre .ac::after{background:var(--bande);box-shadow:inset 0 10px 16px -10px #9a9cf566}
+.ac-icone{box-shadow:0 0 0 1px #19197014,0 3px 6px -2px #19197026,0 12px 20px -10px #19197073}
+.ac h1{line-height:1.12}
+.ac-fort{min-height:56px!important;font-size:19px!important}
+.ac-fort.charge::before{background:linear-gradient(90deg in oklab,#ff9a5e,#fb5607)}
+.ac-inter i{background:#c9ccea}.sombre .ac-inter i{background:#3d4063}
+.ac-suivi{min-height:1.45em;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.ac-suivi.non{color:var(--lien)!important}.ac-suivi.oui{color:var(--texte)!important}
+.ac-suivi:empty{min-height:0;margin-top:-12px!important}
+.ac-bulle{background:#14143f;color:#fff}.sombre .ac-bulle{background:#f1f2fb;color:#14143f}
+@supports (corner-shape:squircle){.ac-carte{corner-shape:squircle;border-radius:52px}.ac-mots li{corner-shape:squircle;border-radius:24px}}

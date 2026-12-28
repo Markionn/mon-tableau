@@ -22,7 +22,7 @@ const enReserve = async (f) => { try { const r = await caches.match(new URL(f, l
 let mots = [], libre = false;
 const tirer = () => { const n = new Uint16Array(alea(12).buffer); mots = [...n].map((x) => MOTS[x % 2048]); $('#mots').replaceChildren(...mots.map((m) => { const li = document.createElement('li'); li.textContent = m; return li; })); };
 const versConfirmer = (l) => {
-  libre = l; $('#phrase1').value = ''; $('#erreur1').textContent = '';
+  libre = l; $('#phrase1').value = ''; $('#erreur1').textContent = ''; $('#suivi1').textContent = '';
   $('#titre-confirmer').textContent = l ? 'Écris ta phrase' : 'Retape tes six mots';
   $('#aide-confirmer').textContent = l ? 'Au moins 5 mots, et rien de connu : pas de proverbe, pas de paroles, pas de nom de famille.' : 'Pour être sûr que tu les as bien gardés.';
   montrer('confirmer', '#phrase1');
@@ -30,10 +30,20 @@ const versConfirmer = (l) => {
 $('#autre').onclick = tirer;
 $('#copier-mots').onclick = async () => bulle(await copier(mots.join(' ')) ? "Copié. Colle-les dans Mots de passe, pas dans une conversation." : 'Copie impossible, note-les à la main.');
 $('#notes').onclick = () => versConfirmer(false);
+// l'aide arrive pendant qu'on écrit, sans attendre le bouton
+const suivre = () => {
+  const s = $('#suivi1'), v = $('#phrase1').value, l = normaliser(v).split(' ').filter(Boolean), n = l.length; $('#erreur1').textContent = ''; s.className = 'ac-suivi'; if (!n) { s.textContent = ''; return; }
+  if (libre) { const bon = new Set(l).size >= 5 && l.join(' ').length >= 24; s.textContent = bon ? 'Ta phrase est assez longue' : n + (n > 1 ? ' mots' : ' mot') + ' sur 5 au moins'; s.classList.toggle('oui', bon); return; }
+  const m = mots.map(normaliser), finis = /\s$/.test(v) || n > 6 ? n : n - 1, faux = l.slice(0, finis).findIndex((x, i) => x !== m[i]);
+  if (faux >= 0) { s.textContent = faux > 5 ? 'Il y a un mot en trop' : 'Le mot ' + (faux + 1) + ' ne correspond pas'; s.classList.add('non'); return; }
+  const bon = l.join(' ') === m.join(' '); s.textContent = bon ? 'Les six mots sont bons' : n + (n > 1 ? ' mots' : ' mot') + ' sur 6'; s.classList.toggle('oui', bon);
+};
+$('#phrase1').addEventListener('input', suivre);
+$('#phrase2').addEventListener('input', () => { const n = normaliser($('#phrase2').value).split(' ').filter(Boolean).length; $('#erreur2').textContent = ''; $('#suivi2').textContent = n ? n + (n > 1 ? ' mots écrits' : ' mot écrit') : ''; });
 $('#mienne').onclick = () => versConfirmer(true);
 $('#retour').onclick = () => montrer('choisir');
 document.querySelectorAll('[data-voir]').forEach((b) => { b.onclick = () => { const i = $('#' + b.dataset.voir), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Cacher' : 'Voir'; b.setAttribute('aria-pressed', String(v)); }; });
-const refuser = (champ, zone, texte) => { $(zone).textContent = texte; const c = $(champ).parentElement; c.classList.remove('non'); void c.offsetWidth; c.classList.add('non'); $(champ).focus(); };
+const refuser = (champ, zone, texte) => { $(zone).textContent = texte; $(zone.replace('erreur', 'suivi')).textContent = ''; const c = $(champ).parentElement; c.classList.remove('non'); void c.offsetWidth; c.classList.add('non'); $(champ).focus(); };
 
 $('#form-confirmer').onsubmit = async (e) => {
   e.preventDefault(); const p = $('#phrase1').value, n = normaliser(p), b = e.submitter || $('#form-confirmer .ac-fort');
@@ -63,8 +73,8 @@ const poser = (paquet) => {
   racine.replaceChildren(...[...doc.body.childNodes].map((n) => document.adoptNode(n)));
   vie = demarrer(racine, paquet);
   const outil = racine.querySelector('#nuit');
-  if (outil) { const v = document.createElement('button'); v.type = 'button'; v.className = 'mz-theme'; v.setAttribute('aria-label', 'Verrouiller'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500M6 10.500h12V20H6zM12 14.500v2"/></svg>'; v.onclick = verrouiller; outil.before(v); }
-  const mz = racine.querySelector('.mz'), teinte = () => { const s = mz ? getComputedStyle(mz) : null, lis = (n, d) => (s && s.getPropertyValue(n).trim()) || d; document.documentElement.style.setProperty('--fond', lis('--color-bg', '#f4f3f7')); document.documentElement.style.setProperty('--tete', lis('--tete', '#ff5a26')); document.documentElement.classList.toggle('sombre', !!mz && mz.classList.contains('nuit')); document.querySelector('meta[name=theme-color]').content = lis('--tete', '#ff5a26'); };
+  if (outil) { const v = document.createElement('button'); v.type = 'button'; v.className = 'mz-theme'; v.setAttribute('aria-label', 'Verrouiller'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 10.500V8a4.500 4.500 0 0 1 9 0v2.500M6 10.500h12V20H6zM12 14.500v2"/></svg><span class="mz-nomb" aria-hidden="true">Verrou</span>'; v.onclick = verrouiller; outil.before(v); }
+  const mz = racine.querySelector('.mz'), teinte = () => { const s = mz ? getComputedStyle(mz) : null, lis = (n, d) => (s && s.getPropertyValue(n).trim()) || d; document.documentElement.style.setProperty('--fond', lis('--color-bg', '#f3f4fa')); document.documentElement.style.setProperty('--tete', lis('--tete', '#20207c')); document.documentElement.classList.toggle('sombre', !!mz && mz.classList.contains('nuit')); document.querySelector('meta[name=theme-color]').content = lis('--tete', '#20207c'); };
   if (mz) new MutationObserver(teinte).observe(mz, {attributes: true, attributeFilter: ['class']});
   if (ancre) history.replaceState(null, '', ancre);
   return new Promise((ok, non) => { const u = URL.createObjectURL(new Blob(['(()=>{' + code + '\n})()'], {type: 'text/javascript'})), s = document.createElement('script'); s.src = u; s.onload = () => { URL.revokeObjectURL(u); s.remove(); teinte(); ok(); }; s.onerror = non; racine.hidden = false; document.body.append(s); });
